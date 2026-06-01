@@ -1,0 +1,12 @@
+dependencies {
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+}
+
+bootJar {
+    enabled = false // Thư viện sự kiện dùng chung, tắt bootJar
+}
+
+jar {
+    enabled = true // Bật đóng gói JAR thường
+}

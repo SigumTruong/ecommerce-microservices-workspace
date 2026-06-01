@@ -1,0 +1,28 @@
+server:
+  port: 8085 # Port for actuator endpoints
+
+spring:
+  application:
+    name: notification-service
+  kafka:
+    consumer:
+      # Lấy địa chỉ Kafka từ biến môi trường, mặc định là localhost:9092
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      group-id: notification-group # Tên consumer group
+      auto-offset-reset: earliest
+      # Cấu hình để Kafka có thể deserialize object OrderPlacedEvent
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*" # Tin tưởng tất cả các package
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_ADDRESS:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+# Custom properties
+kafka:
+  topic:
+    order-placed: order-events # Tên topic sẽ lắng nghe

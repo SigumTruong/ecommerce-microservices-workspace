@@ -1,0 +1,13 @@
+dependencies {
+    // Lombok dùng để sinh getter/setter tự động cho các DTOs
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+}
+
+bootJar {
+    enabled = false // Thư viện không phải ứng dụng chạy độc lập, tắt bootJar
+}
+
+jar {
+    enabled = true // Bật đóng gói JAR thường để làm project dependency
+}

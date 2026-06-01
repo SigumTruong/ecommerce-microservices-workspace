@@ -1,0 +1,5 @@
+# This file is intentionally left blank.
+# Please use separate workflows for modularity:
+# - backend-ci-cd.yml (For Spring Boot Monorepo)
+# - frontend-ci-cd.yml (For React SPA Website)
+# - infrastructure-ci.yml (For Terraform Checkups)

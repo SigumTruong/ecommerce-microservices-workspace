@@ -1,0 +1,35 @@
+plugins {
+    alias(libs.plugins.spring.boot)
+}
+
+springBoot {
+    mainClass = 'com.ecommerce.notificationservice.NotificationServiceApplication'
+}
+
+dependencies {
+    // --- SPRING BOOT STARTERS ---
+    implementation(libs.spring.boot.starter.actuator)
+
+    // --- SPRING KAFKA ---
+    implementation(libs.spring.boot.starter.kafka)
+
+    // --- SPRING CLOUD ---
+    implementation(libs.spring.cloud.starter.netflix.eureka.client)
+
+    // --- UTILS & INTERNAL LIBRARIES ---
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    implementation(project(':common-core'))
+    implementation(project(':common-event'))
+
+    // --- TESTING ---
+    testImplementation(libs.spring.boot.starter.test)
+}
+
+bootJar {
+    archiveClassifier = ''
+}
+
+jar {
+    enabled = false
+}

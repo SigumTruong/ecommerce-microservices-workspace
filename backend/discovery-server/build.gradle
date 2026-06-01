@@ -1,0 +1,24 @@
+plugins {
+    alias(libs.plugins.spring.boot)
+}
+
+springBoot {
+    mainClass = 'com.ecommerce.discoveryserver.DiscoveryServerApplication'
+}
+
+dependencies {
+    // --- SPRING CLOUD SERVER ---
+    implementation(libs.spring.cloud.starter.netflix.eureka.server)
+    implementation(libs.spring.boot.starter.actuator)
+
+    // --- TESTING ---
+    testImplementation(libs.spring.boot.starter.test)
+}
+
+bootJar {
+    archiveClassifier = ''
+}
+
+jar {
+    enabled = false
+}

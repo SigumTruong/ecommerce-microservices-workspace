@@ -11,8 +11,58 @@ build/
 # Frontend (React/TS)
 node_modules/
 dist/
+.next/
 .env
+.env.*
+
+# E2E Testing
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Terraform (DevOps IaC)
+.terraform/
+*.tfstate
+*.tfstate.backup
 
 # Docker & OS
 .DS_Store
 *.log
+
+# Local Data (Databases, Kafka, Redis from Docker Compose)
+deploy/docker/data/
+
+# ==========================================
+# ENTERPRISE SECURITY PROTECTIONS 2026
+# ==========================================
+
+# Khóa bảo mật & SSH Keys (Ngăn chặn lộ file key.pem của AWS)
+*.pem
+*.key
+*.pub
+id_rsa
+id_dsa
+
+# Java SSL & Chữ ký số Keystores
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Thư mục chứa dữ liệu lưu trữ vật lý của Docker Local
+**/postgres-data/
+**/redis-data/
+**/kafka-data/
+**/zookeeper-data/
+.data/
+
+# Tệp tin Credentials và API Keys Cloud
+credentials.json
+*aws*.json
+gcp-key.json
+secrets.json
+
+# Cấu hình chứa mật khẩu cục bộ của Lập trình viên
+**/application-local.yml
+**/application-secret.yml
+**/application-local.properties
