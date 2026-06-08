@@ -1,14 +1,31 @@
 import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { Spin } from 'antd';
 import MainLayout from '@/layouts/MainLayout';
-import Home from '@pages/Home';
-import ProductDetail from '@pages/ProductDetail';
-import Cart from '@pages/Cart';
-import Checkout from '@pages/Checkout';
-import Login from '@pages/Login';
-import Register from '@pages/Register';
-import Profile from '@pages/Profile';
 import { useAuthStore } from '@store/authStore';
+
+// Lazy load page components
+const Home = React.lazy(() => import('@pages/Home'));
+const ProductDetail = React.lazy(() => import('@pages/ProductDetail'));
+const Cart = React.lazy(() => import('@pages/Cart'));
+const Checkout = React.lazy(() => import('@pages/Checkout'));
+const Login = React.lazy(() => import('@pages/Login'));
+const Register = React.lazy(() => import('@pages/Register'));
+const Profile = React.lazy(() => import('@pages/Profile'));
+
+// Loading component for lazy-loaded pages
+const PageLoader = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', width: '100%' }}>
+    <Spin size="large" tip="Đang tải trang..." />
+  </div>
+);
+
+// Suspense wrapper to handle loading state
+const SuspenseWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <React.Suspense fallback={<PageLoader />}>
+    {children}
+  </React.Suspense>
+);
 
 // Route Guard component to protect private pages
 const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -27,7 +44,9 @@ export const router = createBrowserRouter([
     path: '/login',
     element: (
       <PublicRoute>
-        <Login />
+        <SuspenseWrapper>
+          <Login />
+        </SuspenseWrapper>
       </PublicRoute>
     ),
   },
@@ -35,7 +54,9 @@ export const router = createBrowserRouter([
     path: '/register',
     element: (
       <PublicRoute>
-        <Register />
+        <SuspenseWrapper>
+          <Register />
+        </SuspenseWrapper>
       </PublicRoute>
     ),
   },
@@ -49,23 +70,43 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '',
-        element: <Home />,
+        element: (
+          <SuspenseWrapper>
+            <Home />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: 'products/:id',
-        element: <ProductDetail />,
+        element: (
+          <SuspenseWrapper>
+            <ProductDetail />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: 'cart',
-        element: <Cart />,
+        element: (
+          <SuspenseWrapper>
+            <Cart />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: 'checkout',
-        element: <Checkout />,
+        element: (
+          <SuspenseWrapper>
+            <Checkout />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: 'profile',
-        element: <Profile />,
+        element: (
+          <SuspenseWrapper>
+            <Profile />
+          </SuspenseWrapper>
+        ),
       },
     ],
   },
@@ -74,3 +115,4 @@ export const router = createBrowserRouter([
     element: <Navigate to="/" replace />,
   },
 ]);
+
