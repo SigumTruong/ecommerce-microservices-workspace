@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  # === DATABASE CONFIGURATION (PRODUCTION) ===
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres-db}:${DB_PORT:5432}/${DB_NAME:user_db}
+    username: ${DB_USER:ecommerce}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: false
+
+  # === FLYWAY SCHEMA MIGRATION CONFIG ===
+  flyway:
+    enabled: true
+    baseline-on-migrate: true

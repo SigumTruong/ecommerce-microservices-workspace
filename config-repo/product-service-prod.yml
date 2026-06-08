@@ -1,0 +1,43 @@
+server:
+  port: 8080 # Chạy cổng 8080 không root trong container
+
+spring:
+  # === CHỌN 1 TRONG CÁC CẤU HÌNH DATABASE DƯỚI ĐÂY (PRODUCTION) ===
+
+  # --- CẤU HÌNH 1: POSTGRESQL (Mặc định đang sử dụng) ---
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres-db}:${DB_PORT:5432}/${DB_NAME:product_db}
+    username: ${DB_USER:ecommerce}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  # --- CẤU HÌNH 2: MICROSOFT SQL SERVER (Mở comment để dùng) ---
+  # datasource:
+  #   url: jdbc:sqlserver://${DB_HOST:sqlserver-db}:${DB_PORT:1433};databaseName=${DB_NAME:product_db};encrypt=true;trustServerCertificate=true;
+  #   username: ${DB_USER:sa}
+  #   password: ${DB_PASSWORD:StrongPassword123}
+  #   driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: validate
+  #   properties:
+  #     hibernate:
+  #       dialect: org.hibernate.dialect.SQLServerDialect
+  #       show_sql: false
+
+  # --- CẤU HÌNH 3: MONGODB (Mở comment để dùng, cần import spring-boot-starter-data-mongodb) ---
+  # data:
+  #   mongodb:
+  #     uri: mongodb://${MONGO_USER:root}:${MONGO_PASSWORD:secret}@${MONGO_HOST:mongodb}:${MONGO_PORT:27017}/${MONGO_DB:product_db}?authSource=admin
+

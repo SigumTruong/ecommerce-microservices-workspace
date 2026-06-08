@@ -1,0 +1,37 @@
+plugins {
+    alias(libs.plugins.spring.boot)
+}
+
+springBoot {
+    mainClass = 'com.ecommerce.apigateway.ApiGatewayApplication'
+}
+
+dependencies {
+    // --- SPRING CLOUD ---
+    implementation(libs.spring.cloud.starter.gateway)
+    implementation(libs.spring.cloud.starter.netflix.eureka.client)
+
+    // --- SPRING BOOT ---
+    implementation(libs.spring.boot.starter.actuator)
+
+    // --- SECURITY (JWT) ---
+    implementation(libs.jjwt.api)
+    runtimeOnly(libs.jjwt.impl)
+    runtimeOnly(libs.jjwt.jackson)
+
+    // --- UTILS & INTERNAL LIBRARIES ---
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    implementation(project(':common-module'))
+
+    // --- TESTING ---
+    testImplementation(libs.spring.boot.starter.test)
+}
+
+bootJar {
+    archiveClassifier = ''
+}
+
+jar {
+    enabled = false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ecommerce-fullstack-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter ecommerce-frontend dev",
+    "build:frontend": "pnpm --filter ecommerce-frontend build",
+    "build": "turbo run build",
+    "dev": "turbo run dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  }
+}

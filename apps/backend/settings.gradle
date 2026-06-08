@@ -1,0 +1,17 @@
+rootProject.name = 'ecommerce-backend-monorepo'
+
+// --- INFRASTRUCTURE SERVICES ---
+include 'infra-services:api-gateway'
+include 'infra-services:discovery-server'
+include 'infra-services:config-server'
+
+// --- CORE BUSINESS SERVICES ---
+include 'core-services:user-service'
+include 'core-services:product-service'
+include 'core-services:order-service'
+include 'core-services:cart-service'
+include 'core-services:payment-service'
+include 'core-services:notification-service'
+
+// --- SHARED LIBRARIES ---
+include 'common-module'

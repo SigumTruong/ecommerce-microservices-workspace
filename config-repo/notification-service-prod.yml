@@ -1,0 +1,18 @@
+server:
+  port: 8085
+
+spring:
+  # === SPRING KAFKA CONFIGURATION (PRODUCTION) ===
+  kafka:
+    consumer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+      group-id: notification-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.ecommerce.common.event"
+
+# Custom properties
+kafka:
+  topic:
+    order-placed: order-events

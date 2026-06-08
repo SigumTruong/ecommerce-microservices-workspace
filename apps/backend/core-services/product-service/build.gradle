@@ -1,0 +1,39 @@
+plugins {
+    alias(libs.plugins.spring.boot)
+}
+
+springBoot {
+    mainClass = 'com.ecommerce.productservice.ProductServiceApplication'
+}
+
+dependencies {
+    // --- SPRING BOOT STARTERS ---
+    implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.spring.boot.starter.validation)
+    implementation(libs.spring.boot.starter.actuator)
+
+    // --- SPRING CLOUD ---
+    implementation(libs.spring.cloud.starter.netflix.eureka.client)
+    implementation(libs.spring.cloud.starter.config)
+
+    // --- DATABASE DRIVER & MIGRATION ---
+    runtimeOnly(libs.postgresql)
+    implementation(libs.flyway.core)
+
+    // --- UTILS & INTERNAL LIBRARIES ---
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    implementation(project(':common-module'))
+
+    // --- TESTING ---
+    testImplementation(libs.spring.boot.starter.test)
+}
+
+bootJar {
+    archiveClassifier = ''
+}
+
+jar {
+    enabled = false
+}

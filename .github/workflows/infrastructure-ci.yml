@@ -4,12 +4,12 @@ on:
   push:
     branches: [ "main" ]
     paths:
-      - 'deploy/terraform/**'
+      - 'infra/terraform/**'
       - '.github/workflows/infrastructure-ci.yml'
   pull_request:
     branches: [ "main" ]
     paths:
-      - 'deploy/terraform/**'
+      - 'infra/terraform/**'
       - '.github/workflows/infrastructure-ci.yml'
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./deploy/terraform
+        working-directory: ./infra/terraform
 
     steps:
       - name: Checkout code
