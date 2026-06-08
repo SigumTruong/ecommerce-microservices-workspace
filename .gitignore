@@ -8,12 +8,15 @@
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
-# Frontend (React/TS)
+# Frontend (React/TS - Turborepo/pnpm)
 node_modules/
 dist/
 .next/
 .env
 .env.*
+.turbo/
+.pnpm-store/
+*.pnpm-debug.log
 
 # E2E Testing
 test-results/
@@ -30,7 +33,10 @@ playwright/.cache/
 *.log
 
 # Local Data (Databases, Kafka, Redis from Docker Compose)
-deploy/docker/data/
+# Cập nhật đường dẫn mới sau đợt refactor 06/06/2026
+infra/docker/data/
+infra/docker/postgres_prod_data/
+infra/docker/postgres-data/
 
 # ==========================================
 # ENTERPRISE SECURITY PROTECTIONS 2026
@@ -65,4 +71,4 @@ secrets.json
 # Cấu hình chứa mật khẩu cục bộ của Lập trình viên
 **/application-local.yml
 **/application-secret.yml
-**/application-local.properties
+**/application-local.properties

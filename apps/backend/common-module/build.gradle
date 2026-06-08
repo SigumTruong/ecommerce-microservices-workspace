@@ -1,0 +1,21 @@
+dependencies {
+    // Lombok for getters, setters, builders
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+
+    // Spring Web (for exceptions and JWT component annotation)
+    implementation(libs.spring.boot.starter.web)
+
+    // JWT Libraries for authentication token decoding
+    implementation(libs.jjwt.api)
+    runtimeOnly(libs.jjwt.impl)
+    runtimeOnly(libs.jjwt.jackson)
+}
+
+bootJar {
+    enabled = false // Shared library, disable bootJar execution
+}
+
+jar {
+    enabled = true // Enable standard jar packaging for dependency injection
+}
